@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himanshu Singh | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Three.js Background Canvas -->
+    <canvas id="book-canvas" aria-hidden="true"></canvas>
+
+    <!-- CV Content Overlay -->
+    <div id="cv-content">
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="nav-logo">&lt;HS /&gt;</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button onclick="downloadCVAsDoc(event)" class="btn-doc-nav" title="Download CV as Word Document (.doc)">
+                        <i class="fas fa-file-word"></i> <span>Download CV (.doc)</span>
+                    </button>
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section id="hero" class="cv-section hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <div class="hero-badge"><span class="dot"></span> Available for Opportunities</div>
+                        <h1>Hi, I'm<br><span class="gradient">Himanshu Singh</span></h1>
+                        <p class="subtitle"><span class="typed-role">Full Stack Developer</span><span class="cursor">|</span></p>
+                        <p class="hero-desc">Passionate about building scalable web applications and creating seamless user experiences. Currently pursuing B.Tech at Lovely Professional University.</p>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View Projects</a>
+                            <button onclick="downloadCVAsDoc(event)" class="btn btn-doc"><i class="fas fa-file-word"></i> Download CV (.doc)</button>
+                            <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+                            <a href="https://www.linkedin.com/in/himanshusingh3107" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="photo-wrapper">
+                            <img src="photo.png" alt="Himanshu Singh" class="profile-photo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="cv-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="label"><i class="fas fa-user"></i> About Me</span>
+                    <h2>Know Me Better</h2>
+                    <p>A glimpse into who I am and what drives me</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text glass reveal">
+                        <p>I'm <strong>Himanshu Singh</strong>, a passionate Full Stack Developer based in Phagwara, Punjab. I'm currently pursuing my B.Tech from <strong>Lovely Professional University</strong> (Class of 2030).</p>
+                        <p>I love turning ideas into reality through code. From building AI-powered voice assistants to creating full-stack learning platforms, I enjoy tackling real-world problems with clean, efficient solutions.</p>
+                        <div class="stats-row">
+                            <div class="stat"><span class="num">6+</span><span class="txt">Projects</span></div>
+                            <div class="stat"><span class="num">5+</span><span class="txt">Tech Stack</span></div>
+                            <div class="stat"><span class="num">3+</span><span class="txt">Hackathons</span></div>
+                        </div>
+                    </div>
+                    <div class="info-cards reveal">
+                        <div class="info-row glass"><i class="fas fa-user"></i><div><small>Name</small><span>Himanshu Singh</span></div></div>
+                        <div class="info-row glass"><i class="fas fa-map-marker-alt"></i><div><small>Location</small><span>Phagwara, Punjab, India</span></div></div>
+                        <div class="info-row glass"><i class="fas fa-envelope"></i><div><small>Email</small><span>vs6231588@gmail.com</span></div></div>
+                        <div class="info-row glass"><i class="fas fa-phone"></i><div><small>Phone</small><span>+91 9161180547</span></div></div>
+                        <div class="info-row glass"><i class="fas fa-graduation-cap"></i><div><small>Education</small><span>B.Tech — LPU (2030)</span></div></div>
+                        <div class="info-row glass"><i class="fas fa-briefcase"></i><div><small>Role</small><span>Full Stack Developer</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="cv-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="label"><i class="fas fa-cogs"></i> Skills</span>
+                    <h2>My Tech Stack</h2>
+                    <p>Technologies and tools I work with</p>
+                </div>
+                <div class="skills-grid reveal">
+                    <div class="skill-card glass"><i class="fab fa-python"></i><h3>Python</h3><span>Flask · Scripting · AI/ML</span></div>
+                    <div class="skill-card glass"><i class="fab fa-js-square"></i><h3>JavaScript</h3><span>Frontend · Backend</span></div>
+                    <div class="skill-card glass"><i class="fas fa-code"></i><h3>C++</h3><span>DSA · Problem Solving</span></div>
+                    <div class="skill-card glass"><i class="fas fa-database"></i><h3>SQL</h3><span>SQLite · Database Design</span></div>
+                    <div class="skill-card glass"><i class="fab fa-html5"></i><h3>HTML / CSS</h3><span>Responsive Design</span></div>
+                    <div class="skill-card glass"><i class="fas fa-flask"></i><h3>Flask</h3><span>Web Framework</span></div>
+                    <div class="skill-card glass"><i class="fab fa-git-alt"></i><h3>Git & GitHub</h3><span>Version Control</span></div>
+                    <div class="skill-card glass"><i class="fas fa-comments"></i><h3>Communication</h3><span>Teamwork · Leadership</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="cv-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="label"><i class="fas fa-diagram-project"></i> Projects</span>
+                    <h2>Featured Work</h2>
+                    <p>Some of my recent projects from GitHub</p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-microphone-alt"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/Alexa-plus" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="https://alexa-plus-one.vercel.app" target="_blank" title="Live Preview" class="live-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="live-badge"><span class="live-dot"></span> Live on Vercel</div>
+                        <h3>Alexa Plus</h3>
+                        <p>AI-powered voice assistant for the Amazon Developer Hackathon with natural, personalized voice interactions.</p>
+                        <div class="tags"><span>Python</span><span>AI</span><span>Voice</span><span>Hackathon</span></div>
+                    </div>
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-handshake"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/Skill-Swap" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="https://skill-swap-xyz-group.vercel.app" target="_blank" title="Live Preview" class="live-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="live-badge"><span class="live-dot"></span> Live on Vercel</div>
+                        <h3>Skill Swap</h3>
+                        <p>Peer-to-peer gig marketplace connecting young creators with clients. Built for Code2Career AI Hackathon.</p>
+                        <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>HTML/CSS</span></div>
+                    </div>
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-seedling"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/Kisan-Vaani" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="https://kisan-vaani-nine.vercel.app" target="_blank" title="Live Preview" class="live-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="live-badge"><span class="live-dot"></span> Live on Vercel</div>
+                        <h3>Kisan Vaani</h3>
+                        <p>Voice-first agricultural advisory AI assistant supporting small farmers around Amritsar with verified farming intel.</p>
+                        <div class="tags"><span>Python</span><span>AI</span><span>Voice AI</span><span>Vercel</span></div>
+                    </div>
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/learning-platfrom" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Learning Platform</h3>
+                        <p>Full-stack learning platform with Flask, Turso DB, and role-based dashboards supporting courses and quizzes.</p>
+                        <div class="tags"><span>Python</span><span>Flask</span><span>Turso DB</span><span>HTML/CSS</span></div>
+                    </div>
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/Resume" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="https://resume-xyz-group.vercel.app" target="_blank" title="Live Preview" class="live-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="live-badge"><span class="live-dot"></span> Live on Vercel</div>
+                        <h3>Resume</h3>
+                        <p>Personal resume page built with clean HTML to showcase professional profile and skills.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>Vercel</span></div>
+                    </div>
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-robot"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/Witness-voice-assistant" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Witness Voice Assistant</h3>
+                        <p>Python and Flask-based voice assistant that processes voice commands via a backend server.</p>
+                        <div class="tags"><span>Python</span><span>Flask</span><span>Voice AI</span></div>
+                    </div>
+                    <div class="project-card glass reveal">
+                        <div class="project-top">
+                            <div class="project-icon"><i class="fas fa-home"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/himanshusingh3107/Rent_ledger" target="_blank" title="GitHub Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Rent Ledger</h3>
+                        <p>Rent management application developed during the DevStorm Hackathon at LPU.</p>
+                        <div class="tags"><span>Python</span><span>Hackathon</span><span>Web App</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="cv-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="label"><i class="fas fa-graduation-cap"></i> Education</span>
+                    <h2>Academic Journey</h2>
+                    <p>My educational background</p>
+                </div>
+                <div class="edu-timeline reveal">
+                    <div class="edu-item">
+                        <div class="edu-dot"></div>
+                        <div class="edu-card glass">
+                            <span class="year">2026 — 2030</span>
+                            <h3>Bachelor of Technology (B.Tech)</h3>
+                            <p>Lovely Professional University (LPU), Phagwara, Punjab</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="cv-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="label"><i class="fas fa-envelope"></i> Contact</span>
+                    <h2>Let's Connect</h2>
+                    <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <h3>Get in Touch</h3>
+                        <p>I'm always open to discussing new projects, creative ideas, or opportunities.</p>
+                        <div class="contact-item"><div class="icon-box glass"><i class="fas fa-envelope"></i></div><div><small>Email</small><a href="mailto:vs6231588@gmail.com">vs6231588@gmail.com</a></div></div>
+                        <div class="contact-item"><div class="icon-box glass"><i class="fas fa-phone"></i></div><div><small>Phone</small><a href="tel:+919161180547">+91 9161180547</a></div></div>
+                        <div class="contact-item"><div class="icon-box glass"><i class="fab fa-linkedin-in"></i></div><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/himanshusingh3107" target="_blank">linkedin.com/in/himanshusingh3107</a></div></div>
+                        <div class="contact-item"><div class="icon-box glass"><i class="fas fa-map-marker-alt"></i></div><div><small>Location</small><span>Phagwara, Punjab, India</span></div></div>
+                        <div class="contact-item"><div class="icon-box glass"><i class="fab fa-github"></i></div><div><small>GitHub</small><a href="https://github.com/himanshusingh3107" target="_blank">github.com/himanshusingh3107</a></div></div>
+                    </div>
+                    <form class="contact-form glass reveal" onsubmit="handleSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Doe" required></div>
+                            <div class="form-group"><label>Your Email</label><input type="email" placeholder="john@example.com" required></div>
+                        </div>
+                        <div class="form-group"><label>Subject</label><input type="text" placeholder="Project Collaboration"></div>
+                        <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your idea..." required></textarea></div>
+                        <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/himanshusingh3107" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/himanshusingh3107" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:vs6231588@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+919161180547" title="Phone"><i class="fas fa-phone"></i></a>
+            </div>
+            <p>&copy; 2026 <span>Himanshu Singh</span>. Crafted with &#10084;&#65039; and lots of &#9749;</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
