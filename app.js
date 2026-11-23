@@ -1369,15 +1369,16 @@ function downloadCVAsDoc(e) {
 
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 6pt;">
       <tr>
-        <td class="table-left">5. Resume & Professional Portfolio</td>
-        <td class="table-right"><a href="https://resume-xyz-group.vercel.app">Live Demo</a> &nbsp;|&nbsp; <a href="https://github.com/himanshusingh3107/Resume">GitHub</a></td>
+        <td class="table-left">5. Voice Assistant for Android</td>
+        <td class="table-right"><a href="https://github.com/himanshusingh3107/Voice-assistant-for-android">GitHub Repo</a></td>
       </tr>
       <tr>
-        <td colspan="2" class="sub-desc">Tech Stack: HTML5, CSS3, Vercel &nbsp;·&nbsp; Deployed at: resume-xyz-group.vercel.app</td>
+        <td colspan="2" class="sub-desc">Tech Stack: Android, Kotlin, Jetpack Compose, Python, Voice AI &nbsp;·&nbsp; Hybrid On-Device Architecture</td>
       </tr>
     </table>
     <ul>
-      <li>Developed a clean, professional web resume showcasing developer credentials and projects with cross-browser responsive layout.</li>
+      <li>Architected a native Android and Kotlin voice assistant utilizing signal-driven hybrid routing for on-device and cloud voice requests.</li>
+      <li>Integrated on-device ML Kit / local tools for private queries and voice automation with intelligent campus assistance workflows.</li>
     </ul>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 6pt;">
