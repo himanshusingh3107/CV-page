@@ -671,23 +671,33 @@ class Book3DWorld {
 
     setupLights() {
         // Soft Ambient
-        const ambient = new THREE.AmbientLight(0xffffff, 0.9);
-        this.scene.add(ambient);
+        this.ambient = new THREE.AmbientLight(0xffffff, 0.85);
+        this.scene.add(this.ambient);
 
         // Key light with subtle warm tint
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
-        keyLight.position.set(4, 8, 6);
-        this.scene.add(keyLight);
+        this.keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        this.keyLight.position.set(4, 8, 6);
+        this.scene.add(this.keyLight);
 
         // Atmospheric Purple Rim Light behind book
-        const purpleRim = new THREE.PointLight(0x6c63ff, 2.5, 15);
-        purpleRim.position.set(0, -2, -2);
-        this.scene.add(purpleRim);
+        this.purpleRim = new THREE.PointLight(0x7c3aed, 2.8, 16);
+        this.purpleRim.position.set(0, -2, -2);
+        this.scene.add(this.purpleRim);
 
         // Subtle Blue Fill Light from left
-        const blueFill = new THREE.DirectionalLight(0x3b82f6, 0.6);
-        blueFill.position.set(-6, 2, 4);
-        this.scene.add(blueFill);
+        this.blueFill = new THREE.DirectionalLight(0x2563eb, 0.65);
+        this.blueFill.position.set(-6, 2, 4);
+        this.scene.add(this.blueFill);
+
+        // Dynamic Orbiting Cyan Point Light (sweeps rhythmic highlights across open pages)
+        this.cyanOrbitLight = new THREE.PointLight(0x06b6d4, 2.2, 12);
+        this.cyanOrbitLight.position.set(0, 1, 3);
+        this.scene.add(this.cyanOrbitLight);
+
+        // Dynamic Interactive 3D Cursor Spotlight (light reflects where mouse moves)
+        this.cursor3DLight = new THREE.PointLight(0x818cf8, 2.2, 10);
+        this.cursor3DLight.position.set(0, 0, 4);
+        this.scene.add(this.cursor3DLight);
     }
 
     buildBook() {
@@ -972,6 +982,27 @@ class Book3DWorld {
         this.bookGroup.rotation.y = this.mouseX * 0.12 + Math.sin(elapsed * 0.8) * 0.02;
         this.bookGroup.rotation.x = THREE.MathUtils.degToRad(18) - this.mouseY * 0.1;
 
+        // Animate 3D Dynamic Lights
+        const t = elapsed;
+        if (this.cyanOrbitLight) {
+            this.cyanOrbitLight.position.x = Math.sin(t * 0.75) * 4.2;
+            this.cyanOrbitLight.position.y = Math.cos(t * 0.55) * 2.2;
+            this.cyanOrbitLight.position.z = 2.4 + Math.sin(t * 1.1) * 1.0;
+            this.cyanOrbitLight.intensity = 1.8 + Math.sin(t * 1.5) * 0.6;
+        }
+
+        if (this.purpleRim) {
+            this.purpleRim.position.x = Math.cos(t * 0.5) * 2.5;
+            this.purpleRim.position.y = -2 + Math.sin(t * 0.7) * 1.2;
+            this.purpleRim.intensity = 2.4 + Math.cos(t * 1.3) * 0.8;
+        }
+
+        if (this.cursor3DLight) {
+            this.cursor3DLight.position.x = this.mouseX * 3.8;
+            this.cursor3DLight.position.y = -this.mouseY * 2.8 + 0.5;
+            this.cursor3DLight.position.z = 3.8 - Math.abs(this.mouseX) * 0.5;
+        }
+
         // Synchronize page turning with scroll progress
         this.updateTurningPages(scrollProgress);
 
@@ -1049,6 +1080,7 @@ class UIController {
         this.initScrollReveal();
         this.initNavScroll();
         this.initSmoothNavLinks();
+        this.initInteractiveLighting();
     }
 
     initTypingEffect() {
@@ -1139,6 +1171,40 @@ class UIController {
                     if (navLinks) navLinks.classList.remove('active');
                 }
             });
+        });
+    }
+
+    initInteractiveLighting() {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight * 0.3;
+        let currentX = mouseX;
+        let currentY = mouseY;
+
+        // Smooth cursor spotlight tracking
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        }, { passive: true });
+
+        const updateSpotlight = () => {
+            currentX += (mouseX - currentX) * 0.12;
+            currentY += (mouseY - currentY) * 0.12;
+
+            document.documentElement.style.setProperty('--cursor-x', `${currentX}px`);
+            document.documentElement.style.setProperty('--cursor-y', `${currentY}px`);
+
+            requestAnimationFrame(updateSpotlight);
+        };
+        updateSpotlight();
+
+        // Card Border Light Sheen
+        const cards = document.querySelectorAll('.glass');
+        cards.forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
+            }, { passive: true });
         });
     }
 }
@@ -1465,11 +1531,128 @@ function handleSubmit(e) {
 }
 
 // ============================================================================
-// 6. Application Bootstrap
+// 6. Ambient Bioluminescent Particle Light Sparks
+// ============================================================================
+class LightingParticleManager {
+    constructor(canvasId = 'lighting-particles-canvas') {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        if (!this.ctx) return;
+
+        this.particles = [];
+        this.numParticles = 38;
+        this.running = true;
+
+        this.resize();
+        this.initParticles();
+        this.bindEvents();
+        this.animate();
+    }
+
+    resize() {
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = this.width;
+        this.canvas.height = this.height;
+    }
+
+    initParticles() {
+        this.particles = [];
+        const colors = [
+            'rgba(168, 85, 247, ', // purple
+            'rgba(56, 189, 248, ',  // cyan
+            'rgba(129, 140, 248, ', // indigo
+            'rgba(244, 114, 182, '  // pink/magenta
+        ];
+
+        for (let i = 0; i < this.numParticles; i++) {
+            this.particles.push({
+                x: Math.random() * this.width,
+                y: Math.random() * this.height,
+                radius: Math.random() * 2.2 + 0.8,
+                glowRadius: Math.random() * 14 + 8,
+                colorBase: colors[Math.floor(Math.random() * colors.length)],
+                baseAlpha: Math.random() * 0.45 + 0.2,
+                speedY: -(Math.random() * 0.45 + 0.18),
+                speedX: (Math.random() - 0.5) * 0.25,
+                wobbleSpeed: Math.random() * 0.02 + 0.01,
+                wobblePhase: Math.random() * Math.PI * 2,
+                pulseSpeed: Math.random() * 0.03 + 0.015,
+                pulsePhase: Math.random() * Math.PI * 2
+            });
+        }
+    }
+
+    bindEvents() {
+        window.addEventListener('resize', () => {
+            this.resize();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            this.running = !document.hidden;
+            if (this.running) this.animate();
+        });
+    }
+
+    animate() {
+        if (!this.running) return;
+
+        this.ctx.clearRect(0, 0, this.width, this.height);
+
+        for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+
+            // Update movement
+            p.wobblePhase += p.wobbleSpeed;
+            p.pulsePhase += p.pulseSpeed;
+
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(p.wobblePhase) * 0.35;
+
+            // Recycle if out of screen
+            if (p.y < -30) {
+                p.y = this.height + 20;
+                p.x = Math.random() * this.width;
+            }
+            if (p.x < -30) p.x = this.width + 20;
+            if (p.x > this.width + 30) p.x = -20;
+
+            const alpha = Math.max(0.08, p.baseAlpha + Math.sin(p.pulsePhase) * 0.2);
+
+            // Draw glowing particle
+            const grad = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.glowRadius);
+            grad.addColorStop(0, p.colorBase + alpha + ')');
+            grad.addColorStop(0.3, p.colorBase + (alpha * 0.6) + ')');
+            grad.addColorStop(1, p.colorBase + '0)');
+
+            this.ctx.fillStyle = grad;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.glowRadius, 0, Math.PI * 2);
+            this.ctx.fill();
+
+            // Core bright point
+            this.ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.85})`;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.radius * 0.7, 0, Math.PI * 2);
+            this.ctx.fill();
+        }
+
+        requestAnimationFrame(() => this.animate());
+    }
+
+    dispose() {
+        this.running = false;
+    }
+}
+
+// ============================================================================
+// 7. Application Bootstrap
 // ============================================================================
 window.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize UI Controls
+    // 1. Initialize UI Controls & Ambient Particle Lights
     new UIController();
+    const particleManager = new LightingParticleManager();
 
     const canvas = document.getElementById('book-canvas');
     if (!canvas) return;
@@ -1503,6 +1686,7 @@ window.addEventListener('DOMContentLoaded', () => {
         // 7. Clean up on page unload
         window.addEventListener('beforeunload', () => {
             cancelAnimationFrame(animationFrameId);
+            if (particleManager) particleManager.dispose();
             book3D.dispose();
             textureManager.dispose();
         });
