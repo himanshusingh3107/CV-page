@@ -92,9 +92,9 @@ class ReflectionTextureManager {
 
         // Dark rich paper gradient
         const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-        bgGrad.addColorStop(0, '#15151c');
-        bgGrad.addColorStop(0.5, '#121217');
-        bgGrad.addColorStop(1, '#0e0e13');
+        bgGrad.addColorStop(0, '#141416');
+        bgGrad.addColorStop(0.5, '#0e0e10');
+        bgGrad.addColorStop(1, '#09090b');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);
 
@@ -113,7 +113,7 @@ class ReflectionTextureManager {
         ctx.fillRect(0, 0, w, h);
 
         // Delicate ornamental borders
-        ctx.strokeStyle = 'rgba(108, 99, 255, 0.22)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(60, 60, w - 120, h - 120);
 
@@ -123,20 +123,20 @@ class ReflectionTextureManager {
 
         // Folio Header
         ctx.font = '600 20px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(139, 131, 255, 0.75)';
+        ctx.fillStyle = 'rgba(244, 244, 245, 0.78)';
         ctx.textAlign = isLeft ? 'left' : 'right';
         ctx.fillText(folioTitle.toUpperCase(), isLeft ? 90 : w - 90, 105);
 
         // Page Number & watermark
         ctx.font = '500 18px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.fillStyle = 'rgba(161, 161, 170, 0.55)';
         ctx.textAlign = isLeft ? 'right' : 'left';
         ctx.fillText(`FOLIO ${pageNum}`, isLeft ? w - 90 : 90, 105);
 
         // Footer subtle watermark
         ctx.textAlign = 'center';
         ctx.font = '500 16px "Inter", sans-serif';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
         ctx.fillText('HIMANSHU SINGH · CURRICULUM VITAE', w / 2, h - 90);
     }
 
@@ -158,8 +158,8 @@ class ReflectionTextureManager {
 
                     // Studio backlight aura behind cutout
                     const glowGrad = ctx.createRadialGradient(w / 2, imgY + imgH * 0.6, 20, w / 2, imgY + imgH * 0.6, imgW * 0.85);
-                    glowGrad.addColorStop(0, 'rgba(108, 99, 255, 0.45)');
-                    glowGrad.addColorStop(0.6, 'rgba(59, 130, 246, 0.15)');
+                    glowGrad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+                    glowGrad.addColorStop(0.6, 'rgba(161, 161, 170, 0.08)');
                     glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                     ctx.fillStyle = glowGrad;
                     ctx.beginPath();
@@ -175,21 +175,21 @@ class ReflectionTextureManager {
 
                 // Title badge
                 ctx.textAlign = 'center';
-                ctx.font = '700 32px "Inter", sans-serif';
+                ctx.font = '700 32px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('HIMANSHU SINGH', w / 2, 720);
 
                 ctx.font = '600 22px "JetBrains Mono", monospace';
-                ctx.fillStyle = '#8b83ff';
+                ctx.fillStyle = '#f4f4f5';
                 ctx.fillText('FULL STACK DEVELOPER', w / 2, 765);
 
                 ctx.font = '400 18px "Inter", sans-serif';
-                ctx.fillStyle = '#a0a0b0';
+                ctx.fillStyle = '#a1a1aa';
                 ctx.fillText('Lovely Professional University · Class of 2030', w / 2, 805);
 
                 // Quick Specs Box
-                ctx.fillStyle = 'rgba(108, 99, 255, 0.08)';
-                ctx.strokeStyle = 'rgba(108, 99, 255, 0.25)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                 ctx.beginPath();
                 ctx.roundRect(120, 860, w - 240, 260, 16);
                 ctx.fill();
@@ -206,11 +206,11 @@ class ReflectionTextureManager {
                     const y = 910 + idx * 52;
                     ctx.textAlign = 'left';
                     ctx.font = '700 14px "JetBrains Mono", monospace';
-                    ctx.fillStyle = 'rgba(139, 131, 255, 0.85)';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(label, 150, y);
 
                     ctx.font = '500 17px "Inter", sans-serif';
-                    ctx.fillStyle = '#e8e8ed';
+                    ctx.fillStyle = '#ffffff';
                     ctx.fillText(val, 150, y + 22);
                 });
                 break;
@@ -219,12 +219,12 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'III', 'Profile · Narrative', true);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 38px "Inter", sans-serif';
+                ctx.font = '700 38px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Who I Am', 110, 200);
 
                 ctx.font = '400 20px "Inter", sans-serif';
-                ctx.fillStyle = '#c5c5d2';
+                ctx.fillStyle = '#d4d4d8';
                 const bioLines = [
                     'I am an ambitious Full Stack Developer and Computer Science',
                     'undergraduate at Lovely Professional University (2026–2030).',
@@ -242,17 +242,17 @@ class ReflectionTextureManager {
                 });
 
                 // Personal philosophy quote
-                ctx.fillStyle = 'rgba(108, 99, 255, 0.08)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
                 ctx.beginPath();
                 ctx.roundRect(110, 700, w - 220, 190, 16);
                 ctx.fill();
 
                 ctx.font = 'italic 500 20px "Inter", sans-serif';
-                ctx.fillStyle = '#8b83ff';
+                ctx.fillStyle = '#ffffff';
                 ctx.fillText('"Code is the clay of our era; with it, we shape the', 140, 760);
                 ctx.fillText(' invisible into intuitive reality."', 140, 796);
                 ctx.font = '600 16px "JetBrains Mono", monospace';
-                ctx.fillStyle = '#a0a0b0';
+                ctx.fillStyle = '#a1a1aa';
                 ctx.fillText('— Himanshu Singh', 140, 845);
                 break;
 
@@ -260,7 +260,7 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'V', 'Tech Stack · Languages', true);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Programming & Core', 110, 200);
 
@@ -273,26 +273,26 @@ class ReflectionTextureManager {
 
                 coreSkills.forEach((skill, i) => {
                     const y = 280 + i * 160;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-                    ctx.strokeStyle = 'rgba(108, 99, 255, 0.2)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.beginPath();
                     ctx.roundRect(110, y, w - 220, 125, 14);
                     ctx.fill();
                     ctx.stroke();
 
-                    ctx.font = '700 24px "Inter", sans-serif';
+                    ctx.font = '700 24px "Space Grotesk", "Inter", sans-serif';
                     ctx.fillStyle = '#ffffff';
                     ctx.fillText(skill.name, 140, y + 42);
 
                     ctx.font = '400 16px "Inter", sans-serif';
-                    ctx.fillStyle = '#9b9ba8';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(skill.desc, 140, y + 74);
 
                     // Progress Bar
                     const barW = w - 300;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
                     ctx.fillRect(140, y + 94, barW, 8);
-                    ctx.fillStyle = '#6c63ff';
+                    ctx.fillStyle = '#ffffff';
                     ctx.fillRect(140, y + 94, barW * (skill.level / 100), 8);
                 });
                 break;
@@ -301,7 +301,7 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'VII', 'Projects · Voice & AI', true);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('AI & Voice Innovations', 110, 200);
 
@@ -320,23 +320,23 @@ class ReflectionTextureManager {
 
                 voiceProjects.forEach((proj, idx) => {
                     const y = 270 + idx * 300;
-                    ctx.fillStyle = 'rgba(108, 99, 255, 0.06)';
-                    ctx.strokeStyle = 'rgba(139, 131, 255, 0.3)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.beginPath();
                     ctx.roundRect(110, y, w - 220, 250, 16);
                     ctx.fill();
                     ctx.stroke();
 
-                    ctx.font = '700 24px "Inter", sans-serif';
+                    ctx.font = '700 24px "Space Grotesk", "Inter", sans-serif';
                     ctx.fillStyle = '#ffffff';
                     ctx.fillText(proj.title, 140, y + 50);
 
                     ctx.font = '600 15px "JetBrains Mono", monospace';
-                    ctx.fillStyle = '#8b83ff';
+                    ctx.fillStyle = '#f4f4f5';
                     ctx.fillText(proj.tags, 140, y + 85);
 
                     ctx.font = '400 17px "Inter", sans-serif';
-                    ctx.fillStyle = '#a0a0b0';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(proj.desc.slice(0, 55), 140, y + 130);
                     ctx.fillText(proj.desc.slice(55, 115), 140, y + 160);
                     ctx.fillText(proj.desc.slice(115), 140, y + 190);
@@ -347,31 +347,31 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'IX', 'Academics & Milestones', true);
                 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Academic Foundation', 110, 200);
 
-                ctx.fillStyle = 'rgba(108, 99, 255, 0.07)';
-                ctx.strokeStyle = 'rgba(108, 99, 255, 0.3)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                 ctx.beginPath();
                 ctx.roundRect(110, 270, w - 220, 280, 16);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.font = '700 18px "JetBrains Mono", monospace';
-                ctx.fillStyle = '#8b83ff';
+                ctx.fillStyle = '#f4f4f5';
                 ctx.fillText('2026 — 2030 (UNDERGRADUATE)', 140, 325);
 
-                ctx.font = '800 26px "Inter", sans-serif';
+                ctx.font = '700 26px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Bachelor of Technology (B.Tech)', 140, 370);
 
                 ctx.font = '500 20px "Inter", sans-serif';
-                ctx.fillStyle = '#c5c5d2';
+                ctx.fillStyle = '#f4f4f5';
                 ctx.fillText('Lovely Professional University (LPU)', 140, 410);
 
                 ctx.font = '400 16px "Inter", sans-serif';
-                ctx.fillStyle = '#9b9ba8';
+                ctx.fillStyle = '#a1a1aa';
                 ctx.fillText('Focus: Computer Science, Data Structures, Full Stack Systems', 140, 455);
                 ctx.fillText('Location: Phagwara, Punjab, India', 140, 490);
                 break;
@@ -387,7 +387,7 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'II', 'Executive Summary', false);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('At A Glance', 110, 200);
 
@@ -400,36 +400,36 @@ class ReflectionTextureManager {
 
                 stats.forEach((s, i) => {
                     const y = 270 + i * 190;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-                    ctx.strokeStyle = 'rgba(108, 99, 255, 0.2)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.beginPath();
                     ctx.roundRect(110, y, w - 220, 155, 16);
                     ctx.fill();
                     ctx.stroke();
 
                     ctx.font = '800 46px "JetBrains Mono", monospace';
-                    ctx.fillStyle = '#8b83ff';
+                    ctx.fillStyle = '#ffffff';
                     ctx.fillText(s.num, 140, y + 60);
 
-                    ctx.font = '700 20px "Inter", sans-serif';
+                    ctx.font = '700 20px "Space Grotesk", "Inter", sans-serif';
                     ctx.fillStyle = '#ffffff';
                     ctx.fillText(s.label, 140, y + 98);
 
                     ctx.font = '400 15px "Inter", sans-serif';
-                    ctx.fillStyle = '#8b8b99';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(s.sub, 140, y + 128);
                 });
 
                 // GitHub preview tag
-                ctx.fillStyle = 'rgba(108, 99, 255, 0.1)';
-                ctx.strokeStyle = 'rgba(108, 99, 255, 0.35)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
                 ctx.beginPath();
                 ctx.roundRect(110, 870, w - 220, 120, 14);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.font = '600 16px "JetBrains Mono", monospace';
-                ctx.fillStyle = '#8b83ff';
+                ctx.fillStyle = '#a1a1aa';
                 ctx.fillText('GITHUB REPOSITORIES', 140, 915);
                 ctx.font = '500 20px "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
@@ -440,7 +440,7 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'IV', 'Communication Channels', false);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Direct Coordinates', 110, 200);
 
@@ -453,15 +453,15 @@ class ReflectionTextureManager {
 
                 channels.forEach(([title, val, note], i) => {
                     const y = 280 + i * 165;
-                    ctx.fillStyle = 'rgba(108, 99, 255, 0.05)';
-                    ctx.strokeStyle = 'rgba(108, 99, 255, 0.2)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.beginPath();
                     ctx.roundRect(110, y, w - 220, 130, 14);
                     ctx.fill();
                     ctx.stroke();
 
                     ctx.font = '700 14px "JetBrains Mono", monospace';
-                    ctx.fillStyle = '#8b83ff';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(title, 140, y + 38);
 
                     ctx.font = '600 20px "Inter", sans-serif';
@@ -469,7 +469,7 @@ class ReflectionTextureManager {
                     ctx.fillText(val, 140, y + 74);
 
                     ctx.font = '400 14px "Inter", sans-serif';
-                    ctx.fillStyle = '#7a7a88';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(note, 140, y + 104);
                 });
                 break;
@@ -478,7 +478,7 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'VI', 'Frameworks & Tools', false);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Web & Infrastructure', 110, 200);
 
@@ -491,25 +491,25 @@ class ReflectionTextureManager {
 
                 tools.forEach((tool, i) => {
                     const y = 280 + i * 160;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-                    ctx.strokeStyle = 'rgba(108, 99, 255, 0.2)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.beginPath();
                     ctx.roundRect(110, y, w - 220, 125, 14);
                     ctx.fill();
                     ctx.stroke();
 
-                    ctx.font = '700 24px "Inter", sans-serif';
+                    ctx.font = '700 24px "Space Grotesk", "Inter", sans-serif';
                     ctx.fillStyle = '#ffffff';
                     ctx.fillText(tool.name, 140, y + 42);
 
                     ctx.font = '400 16px "Inter", sans-serif';
-                    ctx.fillStyle = '#9b9ba8';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(tool.desc, 140, y + 74);
 
                     const barW = w - 300;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
                     ctx.fillRect(140, y + 94, barW, 8);
-                    ctx.fillStyle = '#3b82f6';
+                    ctx.fillStyle = '#f4f4f5';
                     ctx.fillRect(140, y + 94, barW * (tool.level / 100), 8);
                 });
                 break;
@@ -518,7 +518,7 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'VIII', 'Web & Marketplace Works', false);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Full Stack Applications', 110, 200);
 
@@ -542,23 +542,23 @@ class ReflectionTextureManager {
 
                 webProjects.forEach((proj, idx) => {
                     const y = 260 + idx * 240;
-                    ctx.fillStyle = 'rgba(108, 99, 255, 0.06)';
-                    ctx.strokeStyle = 'rgba(139, 131, 255, 0.3)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.beginPath();
                     ctx.roundRect(110, y, w - 220, 205, 16);
                     ctx.fill();
                     ctx.stroke();
 
-                    ctx.font = '700 22px "Inter", sans-serif';
+                    ctx.font = '700 22px "Space Grotesk", "Inter", sans-serif';
                     ctx.fillStyle = '#ffffff';
                     ctx.fillText(proj.title, 140, y + 44);
 
                     ctx.font = '600 15px "JetBrains Mono", monospace';
-                    ctx.fillStyle = '#3b82f6';
+                    ctx.fillStyle = '#f4f4f5';
                     ctx.fillText(proj.tags, 140, y + 76);
 
                     ctx.font = '400 16px "Inter", sans-serif';
-                    ctx.fillStyle = '#a0a0b0';
+                    ctx.fillStyle = '#a1a1aa';
                     ctx.fillText(proj.desc.slice(0, 52), 140, y + 115);
                     ctx.fillText(proj.desc.slice(52), 140, y + 145);
                 });
@@ -568,25 +568,25 @@ class ReflectionTextureManager {
                 this.applyPaperBase(ctx, 'X', 'Closing · Reach Out', false);
 
                 ctx.textAlign = 'left';
-                ctx.font = '800 36px "Inter", sans-serif';
+                ctx.font = '700 36px "Space Grotesk", "Inter", sans-serif';
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText('Let’s Build Together', 110, 200);
 
                 ctx.font = '400 20px "Inter", sans-serif';
-                ctx.fillStyle = '#c5c5d2';
+                ctx.fillStyle = '#d4d4d8';
                 ctx.fillText('Have an exciting opportunity or ambitious project?', 110, 260);
                 ctx.fillText('I am ready to collaborate and contribute.', 110, 296);
 
                 // Message Box Simulation
-                ctx.fillStyle = 'rgba(108, 99, 255, 0.08)';
-                ctx.strokeStyle = 'rgba(108, 99, 255, 0.3)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
                 ctx.beginPath();
                 ctx.roundRect(110, 360, w - 220, 350, 16);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.font = '600 18px "JetBrains Mono", monospace';
-                ctx.fillStyle = '#8b83ff';
+                ctx.fillStyle = '#f4f4f5';
                 ctx.fillText('// INITIATE CONTACT', 140, 415);
 
                 ctx.font = '400 18px "Inter", sans-serif';
@@ -598,7 +598,7 @@ class ReflectionTextureManager {
                 ctx.fillText('Location: LPU, Phagwara, Punjab', 140, 645);
 
                 ctx.font = '600 16px "JetBrains Mono", monospace';
-                ctx.fillStyle = '#4ade80';
+                ctx.fillStyle = '#ffffff';
                 ctx.fillText('● SYSTEM STATUS: ONLINE & READY', 140, 685);
                 break;
         }
@@ -674,28 +674,28 @@ class Book3DWorld {
         this.ambient = new THREE.AmbientLight(0xffffff, 0.85);
         this.scene.add(this.ambient);
 
-        // Key light with subtle warm tint
+        // Key light with subtle crisp white tint
         this.keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
         this.keyLight.position.set(4, 8, 6);
         this.scene.add(this.keyLight);
 
-        // Atmospheric Purple Rim Light behind book
-        this.purpleRim = new THREE.PointLight(0x7c3aed, 2.8, 16);
+        // Atmospheric Neutral Rim Light behind book
+        this.purpleRim = new THREE.PointLight(0xffffff, 2.2, 16);
         this.purpleRim.position.set(0, -2, -2);
         this.scene.add(this.purpleRim);
 
-        // Subtle Blue Fill Light from left
-        this.blueFill = new THREE.DirectionalLight(0x2563eb, 0.65);
+        // Subtle Silver Fill Light from left
+        this.blueFill = new THREE.DirectionalLight(0xd4d4d8, 0.65);
         this.blueFill.position.set(-6, 2, 4);
         this.scene.add(this.blueFill);
 
-        // Dynamic Orbiting Cyan Point Light (sweeps rhythmic highlights across open pages)
-        this.cyanOrbitLight = new THREE.PointLight(0x06b6d4, 2.2, 12);
+        // Dynamic Orbiting Neutral Point Light (sweeps rhythmic highlights across open pages)
+        this.cyanOrbitLight = new THREE.PointLight(0xf4f4f5, 1.8, 12);
         this.cyanOrbitLight.position.set(0, 1, 3);
         this.scene.add(this.cyanOrbitLight);
 
         // Dynamic Interactive 3D Cursor Spotlight (light reflects where mouse moves)
-        this.cursor3DLight = new THREE.PointLight(0x818cf8, 2.2, 10);
+        this.cursor3DLight = new THREE.PointLight(0xffffff, 1.9, 10);
         this.cursor3DLight.position.set(0, 0, 4);
         this.scene.add(this.cursor3DLight);
     }
@@ -712,17 +712,17 @@ class Book3DWorld {
 
         // Base Cover Materials
         const coverMaterial = new THREE.MeshStandardMaterial({
-            color: 0x14141a,
+            color: 0x141416,
             roughness: 0.6,
             metalness: 0.1
         });
 
         const coverEdgeMaterial = new THREE.MeshStandardMaterial({
-            color: 0x6c63ff,
+            color: 0xffffff,
             roughness: 0.4,
             metalness: 0.3,
-            emissive: 0x241d4a,
-            emissiveIntensity: 0.35
+            emissive: 0x18181b,
+            emissiveIntensity: 0.25
         });
 
         // 1. Curved Spine
@@ -747,7 +747,7 @@ class Book3DWorld {
         // 4. Left & Right Static Page Blocks (Thickness layers)
         const blockGeo = new THREE.BoxGeometry(pageWidth, pageHeight, pageThickness);
         const blockEdgeMat = new THREE.MeshStandardMaterial({
-            color: 0x1d1d26,
+            color: 0x1c1c1f,
             roughness: 0.95,
             metalness: 0.0
         });
@@ -757,8 +757,8 @@ class Book3DWorld {
             map: this.textureManager.leftTexture,
             roughness: 0.82,
             metalness: 0.05,
-            emissive: 0x1a1829,
-            emissiveIntensity: 0.28
+            emissive: 0x141416,
+            emissiveIntensity: 0.25
         });
 
         const leftBlockMesh = new THREE.Mesh(blockGeo, [
@@ -778,8 +778,8 @@ class Book3DWorld {
             map: this.textureManager.rightTexture,
             roughness: 0.82,
             metalness: 0.05,
-            emissive: 0x1a1829,
-            emissiveIntensity: 0.28
+            emissive: 0x141416,
+            emissiveIntensity: 0.25
         });
 
         const rightBlockMesh = new THREE.Mesh(blockGeo, [
@@ -840,7 +840,7 @@ class Book3DWorld {
             roughness: 0.8,
             metalness: 0.05,
             side: THREE.FrontSide,
-            emissive: 0x121020,
+            emissive: 0x111113,
             emissiveIntensity: 0.2
         });
 
@@ -849,7 +849,7 @@ class Book3DWorld {
             roughness: 0.8,
             metalness: 0.05,
             side: THREE.BackSide,
-            emissive: 0x121020,
+            emissive: 0x111113,
             emissiveIntensity: 0.2
         });
 
@@ -1081,6 +1081,7 @@ class UIController {
         this.initNavScroll();
         this.initSmoothNavLinks();
         this.initInteractiveLighting();
+        this.initTactileMotion();
     }
 
     initTypingEffect() {
@@ -1196,16 +1197,133 @@ class UIController {
             requestAnimationFrame(updateSpotlight);
         };
         updateSpotlight();
+    }
 
-        // Card Border Light Sheen
-        const cards = document.querySelectorAll('.glass');
-        cards.forEach((card) => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
-            }, { passive: true });
+    initTactileMotion() {
+        const selector = '.glass:not(.contact-form):not(.icon-box), .stat, .btn, .btn-pdf-nav, .btn-doc-nav, .nav-logo, .nav-links a, .hamburger, .contact-item, .tags span, .project-links a, .footer-socials a, .cv-modal-btn, .cv-modal-btn-close, .profile-photo';
+        let activeEl = null;
+        let pendingEl = null;
+        let pointerId = null;
+        let pointerType = '';
+        let startX = 0;
+        let startY = 0;
+        let downTime = 0;
+        let moved = false;
+        let rafId = null;
+        let nextX = 0;
+        let nextY = 0;
+        let releaseTimer = null;
+
+        document.addEventListener('dragstart', (e) => {
+            if (e.target && !e.target.closest('input, textarea')) {
+                e.preventDefault();
+            }
         });
+
+        const clampSpring = (delta, max = 10) => max * Math.tanh(delta / 55);
+
+        const clearEl = (el) => {
+            if (!el) return;
+            el.classList.remove('is-pressed');
+            el.style.removeProperty('--tx');
+            el.style.removeProperty('--ty');
+        };
+
+        const flushPending = () => {
+            if (releaseTimer) {
+                clearTimeout(releaseTimer);
+                releaseTimer = null;
+            }
+            if (pendingEl) {
+                clearEl(pendingEl);
+                pendingEl = null;
+            }
+        };
+
+        const release = (immediate = false) => {
+            if (!activeEl) return;
+            const el = activeEl;
+            const elapsed = performance.now() - downTime;
+            const isQuickTap = !immediate && pointerType !== 'mouse' && !moved && elapsed < 90;
+
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+
+            activeEl = null;
+            pointerId = null;
+
+            if (isQuickTap) {
+                flushPending();
+                pendingEl = el;
+                releaseTimer = setTimeout(() => {
+                    clearEl(el);
+                    if (pendingEl === el) pendingEl = null;
+                    releaseTimer = null;
+                }, 90 - elapsed);
+            } else {
+                clearEl(el);
+            }
+        };
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (e.target && e.target.closest('input, textarea')) return;
+
+            const target = e.target && e.target.closest(selector);
+            if (!target) return;
+
+            flushPending();
+            if (activeEl && activeEl !== target) clearEl(activeEl);
+
+            activeEl = target;
+            pointerId = e.pointerId;
+            pointerType = e.pointerType;
+            startX = e.clientX;
+            startY = e.clientY;
+            downTime = performance.now();
+            moved = false;
+            target.classList.add('is-pressed');
+        }, { passive: true });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!activeEl || e.pointerId !== pointerId) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+
+            if (pointerType !== 'mouse') {
+                if (Math.hypot(dx, dy) > 8) {
+                    moved = true;
+                    release(true);
+                }
+                return;
+            }
+
+            if (Math.hypot(dx, dy) > 3) moved = true;
+            nextX = clampSpring(dx);
+            nextY = clampSpring(dy);
+
+            if (rafId === null) {
+                rafId = requestAnimationFrame(() => {
+                    if (activeEl) {
+                        activeEl.style.setProperty('--tx', `${nextX.toFixed(2)}px`);
+                        activeEl.style.setProperty('--ty', `${nextY.toFixed(2)}px`);
+                    }
+                    rafId = null;
+                });
+            }
+        }, { passive: true });
+
+        window.addEventListener('pointerup', (e) => {
+            if (e.pointerId === pointerId) release(false);
+        }, { passive: true });
+
+        window.addEventListener('pointercancel', (e) => {
+            if (e.pointerId === pointerId) release(true);
+        }, { passive: true });
+
+        window.addEventListener('blur', () => release(true));
     }
 }
 
@@ -1214,6 +1332,490 @@ function toggleMenu() {
     const nav = document.getElementById('navLinks');
     if (nav) nav.classList.toggle('active');
 }
+
+// ============================================================================
+// Professional CV PDF Generator & Modal Manager
+// ============================================================================
+
+// 1-Click High-Quality Vector PDF Download Handler (Native jsPDF Engine)
+function downloadCVAsPDF(e) {
+    if (e && e.preventDefault) e.preventDefault();
+
+    // Visual button feedback
+    const btn = (e && e.currentTarget) ? e.currentTarget : null;
+    let originalHtml = '';
+    if (btn) {
+        originalHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+        btn.disabled = true;
+    }
+
+    try {
+        const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
+        if (!jsPDFClass) {
+            console.warn('jsPDF not loaded yet, opening native vector print');
+            fallbackPrintPDF(btn, originalHtml);
+            return;
+        }
+
+        // Initialize pure vector A4 PDF document
+        const doc = new jsPDFClass({
+            orientation: 'portrait',
+            unit: 'pt',
+            format: 'a4'
+        });
+
+        const pageWidth = 595.28;
+        const pageHeight = 841.89;
+        const margin = 38;
+        const contentWidth = pageWidth - (margin * 2);
+
+        // Color Palette (Executive Dark Slate & Royal Blue)
+        const cPrimary = [15, 23, 42];      // #0f172a
+        const cAccent = [37, 99, 235];      // #2563eb
+        const cBody = [51, 65, 85];         // #334155
+        const cMuted = [100, 116, 139];     // #64748b
+        const cTech = [67, 56, 202];        // #4338ca
+        const cLine = [226, 232, 240];      // #e2e8f0
+
+        // Helper: Section title with underline
+        function drawSectionTitle(title, yPos) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10.5);
+            doc.setTextColor(...cPrimary);
+            doc.text(title, margin, yPos);
+
+            doc.setDrawColor(...cAccent);
+            doc.setLineWidth(1.2);
+            doc.line(margin, yPos + 4, margin + contentWidth, yPos + 4);
+            return yPos + 16;
+        }
+
+        // Helper: Bullet point with optional bold prefix
+        function drawBullet(text, yPos, boldPrefix = '') {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.8);
+            doc.setTextColor(...cBody);
+
+            // Bullet dot
+            doc.setFillColor(...cAccent);
+            doc.circle(margin + 7, yPos - 2.8, 1.4, 'F');
+
+            const bulletIndent = margin + 15;
+            const maxTextWidth = contentWidth - 15;
+
+            if (boldPrefix) {
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(...cPrimary);
+                const prefixWidth = doc.getTextWidth(boldPrefix + ' ');
+                doc.text(boldPrefix + ' ', bulletIndent, yPos);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(...cBody);
+                const remainingWidth = maxTextWidth - prefixWidth;
+                const lines = doc.splitTextToSize(text, remainingWidth);
+                doc.text(lines[0], bulletIndent + prefixWidth, yPos);
+                if (lines.length > 1) {
+                    const restLines = lines.slice(1);
+                    doc.text(restLines, bulletIndent, yPos + 11.5);
+                    return yPos + (lines.length * 11.5);
+                }
+                return yPos + 11.5;
+            } else {
+                const lines = doc.splitTextToSize(text, maxTextWidth);
+                doc.text(lines, bulletIndent, yPos);
+                return yPos + (lines.length * 11.5);
+            }
+        }
+
+        // Helper: Project Block
+        function drawProjectItem(num, title, context, links, tech, bullets, yPos) {
+            // Line 1: Title
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.setTextColor(...cPrimary);
+            const titleStr = `${num}. ${title}`;
+            doc.text(titleStr, margin, yPos);
+
+            const titleWidth = doc.getTextWidth(titleStr);
+            if (context) {
+                doc.setFont('helvetica', 'italic');
+                doc.setFontSize(8.4);
+                doc.setTextColor(...cMuted);
+                doc.text(` (${context})`, margin + titleWidth, yPos);
+            }
+
+            // Clickable Links on right
+            if (links && links.length > 0) {
+                let rightX = margin + contentWidth;
+                for (let i = links.length - 1; i >= 0; i--) {
+                    const item = links[i];
+                    const str = `[${item.label}]`;
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(8.2);
+                    doc.setTextColor(...cAccent);
+                    const strWidth = doc.getTextWidth(str);
+                    rightX -= strWidth;
+                    doc.text(str, rightX, yPos);
+                    doc.link(rightX, yPos - 7, strWidth, 9, { url: item.url });
+                    rightX -= 6;
+                }
+            }
+            yPos += 11;
+
+            // Line 2: Tech stack
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(8.4);
+            doc.setTextColor(...cTech);
+            doc.text(`Tech Stack: ${tech}`, margin, yPos);
+            yPos += 11;
+
+            // Bullets
+            for (const bullet of bullets) {
+                yPos = drawBullet(bullet, yPos);
+            }
+            return yPos + 4;
+        }
+
+        // ====================================================================
+        // PAGE 1
+        // ====================================================================
+        let y = 46;
+
+        // Name
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(22);
+        doc.setTextColor(...cPrimary);
+        doc.text('HIMANSHU SINGH', margin, y);
+
+        // Subtitle
+        y += 16;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(...cAccent);
+        doc.text('Full Stack Developer  ·  Python & Voice AI Specialist', margin, y);
+
+        // Contact line 1
+        y += 14;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...cMuted);
+        const contactLine1 = 'Phagwara, Punjab, India     |     vs6231588@gmail.com     |     +91 9161180547';
+        doc.text(contactLine1, margin, y);
+
+        const emailStr = 'vs6231588@gmail.com';
+        const emailIndex = contactLine1.indexOf(emailStr);
+        const emailPrefix = contactLine1.substring(0, emailIndex);
+        const emailX = margin + doc.getTextWidth(emailPrefix);
+        const emailW = doc.getTextWidth(emailStr);
+        doc.link(emailX, y - 7, emailW, 9, { url: 'mailto:vs6231588@gmail.com' });
+
+        // Contact line 2 (Clickable Socials)
+        y += 12;
+        const l1 = 'LinkedIn: ';
+        const l2 = 'linkedin.com/in/himanshusingh3107';
+        const l3 = '     |     GitHub: ';
+        const l4 = 'github.com/himanshusingh3107';
+
+        doc.setTextColor(...cMuted);
+        let curX = margin;
+        doc.text(l1, curX, y);
+        curX += doc.getTextWidth(l1);
+
+        doc.setTextColor(...cAccent);
+        doc.setFont('helvetica', 'bold');
+        doc.text(l2, curX, y);
+        const link1W = doc.getTextWidth(l2);
+        doc.link(curX, y - 7, link1W, 9, { url: 'https://www.linkedin.com/in/himanshusingh3107' });
+        curX += link1W;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...cMuted);
+        doc.text(l3, curX, y);
+        curX += doc.getTextWidth(l3);
+
+        doc.setTextColor(...cAccent);
+        doc.setFont('helvetica', 'bold');
+        doc.text(l4, curX, y);
+        const link2W = doc.getTextWidth(l4);
+        doc.link(curX, y - 7, link2W, 9, { url: 'https://github.com/himanshusingh3107' });
+
+        // Header Divider Line
+        y += 9;
+        doc.setDrawColor(...cPrimary);
+        doc.setLineWidth(1.6);
+        doc.line(margin, y, margin + contentWidth, y);
+        y += 14;
+
+        // 1. Professional Summary
+        y = drawSectionTitle('PROFESSIONAL SUMMARY', y);
+        const summaryText = 'Dynamic and detail-oriented Full Stack Developer and Computer Science undergraduate at Lovely Professional University (Class of 2030). Demonstrated track record in building full-stack web platforms, voice-first AI assistants, and robust backend services using Python (Flask), JavaScript, C++, and SQL. Experienced in hackathon-driven rapid innovation, peer-to-peer marketplaces, and modern responsive user interfaces.';
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.8);
+        doc.setTextColor(...cBody);
+        const summaryLines = doc.splitTextToSize(summaryText, contentWidth);
+        doc.text(summaryLines, margin, y);
+        y += (summaryLines.length * 11.5) + 7;
+
+        // 2. Technical Skills
+        y = drawSectionTitle('TECHNICAL SKILLS', y);
+        const skills = [
+            { label: 'Programming Languages:', val: 'Python (Advanced), C++, JavaScript (ES6+), SQL, HTML5, CSS3' },
+            { label: 'Frameworks & Web:', val: 'Flask, RESTful APIs, Node.js (Basics), Jinja2, Three.js (WebGL)' },
+            { label: 'Databases & Cloud:', val: 'SQLite, Turso DB, Relational DB Modeling, Vercel' },
+            { label: 'Developer Tools:', val: 'Git, GitHub, VS Code, Linux/Bash, Postman, npm' },
+            { label: 'Core Competencies:', val: 'Full-Stack Web Architecture, Voice AI & NLP Systems, Data Structures & Algorithms, Agile' }
+        ];
+        for (const skill of skills) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.8);
+            doc.setTextColor(...cPrimary);
+            doc.text(skill.label, margin, y);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...cBody);
+            doc.text(skill.val, margin + 125, y);
+            y += 12.5;
+        }
+        y += 5;
+
+        // 3. Education
+        y = drawSectionTitle('EDUCATION', y);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.2);
+        doc.setTextColor(...cPrimary);
+        doc.text('Lovely Professional University (LPU)  —  Phagwara, Punjab', margin, y);
+
+        const gradText = 'Expected Graduation: 2030';
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.6);
+        doc.setTextColor(...cAccent);
+        doc.text(gradText, margin + contentWidth - doc.getTextWidth(gradText), y);
+        y += 12;
+
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8.8);
+        doc.setTextColor(...cBody);
+        doc.text('Bachelor of Technology (B.Tech) in Computer Science & Engineering', margin, y);
+        y += 11;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(...cMuted);
+        const courses = 'Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming (C++), Relational DBMS (SQL), Web Technologies, Python Systems Programming.';
+        const courseLines = doc.splitTextToSize(courses, contentWidth);
+        doc.text(courseLines, margin, y);
+        y += (courseLines.length * 10.5) + 7;
+
+        // 4. Featured Projects (Part 1 - Top 3 Hackathons)
+        y = drawSectionTitle('FEATURED PROJECTS & INNOVATIONS', y);
+
+        y = drawProjectItem(
+            1, 'Alexa Plus', 'Amazon Developer Hackathon',
+            [
+                { label: 'Live Demo', url: 'https://alexa-plus-one.vercel.app' },
+                { label: 'GitHub', url: 'https://github.com/himanshusingh3107/Alexa-plus' }
+            ],
+            'Python, Voice AI, Speech Recognition, Audio Synthesis, Vercel',
+            [
+                'Engineered an AI-powered conversational voice assistant for the Amazon Developer Hackathon with low-latency audio processing.',
+                'Implemented natural language intent parsing, modular skill triggers, and responsive client playback.'
+            ],
+            y
+        );
+
+        y = drawProjectItem(
+            2, 'Skill Swap', 'Code2Career AI Hackathon',
+            [
+                { label: 'Live Demo', url: 'https://skill-swap-xyz-group.vercel.app' },
+                { label: 'GitHub', url: 'https://github.com/himanshusingh3107/Skill-Swap' }
+            ],
+            'Python, Flask, SQLite, HTML5, CSS3, Relational Schema Design',
+            [
+                'Built a full-stack peer-to-peer talent & gig marketplace connecting young creators with clients for skill bartering and freelance work.',
+                'Engineered service listings, user profiles, request workflows, database transactional integrity, and responsive UI.'
+            ],
+            y
+        );
+
+        y = drawProjectItem(
+            3, 'Kisan Vaani', 'Amritsar Agricultural AI Assistant',
+            [
+                { label: 'Live Demo', url: 'https://kisan-vaani-nine.vercel.app' },
+                { label: 'GitHub', url: 'https://github.com/himanshusingh3107/Kisan-Vaani' }
+            ],
+            'Python, Voice AI, Multilingual Speech (Punjabi & Hindi), Vercel',
+            [
+                'Developed a voice-first advisory assistant delivering verified agricultural guidance for small farmers in Punjab.',
+                'Integrated bilingual speech recognition and grounded farming advisories for accessible rural assistance.'
+            ],
+            y
+        );
+
+        // Page 1 Footer
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(...cMuted);
+        doc.text('Himanshu Singh  ·  Curriculum Vitae  |  Page 1 of 2', pageWidth / 2, pageHeight - 18, { align: 'center' });
+
+        // ====================================================================
+        // PAGE 2
+        // ====================================================================
+        doc.addPage();
+        y = 38;
+
+        // Running Header
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...cPrimary);
+        doc.text('HIMANSHU SINGH — Curriculum Vitae (Page 2)', margin, y);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(...cMuted);
+        const rHead = 'vs6231588@gmail.com  |  +91 9161180547';
+        doc.text(rHead, margin + contentWidth - doc.getTextWidth(rHead), y);
+
+        y += 5;
+        doc.setDrawColor(...cLine);
+        doc.setLineWidth(1);
+        doc.line(margin, y, margin + contentWidth, y);
+        y += 14;
+
+        // Featured Projects (Continued)
+        y = drawSectionTitle('FEATURED PROJECTS (CONTINUED)', y);
+
+        y = drawProjectItem(
+            4, 'Learning Platform', 'Full-Stack Courseware Portal',
+            [{ label: 'GitHub Repo', url: 'https://github.com/himanshusingh3107/learning-platfrom' }],
+            'Python, Flask, Turso DB, HTML5, CSS3, JavaScript',
+            [
+                'Architected a scalable educational platform featuring role-based dashboards for students and course instructors.',
+                'Integrated cloud-native Turso database for secure course data management, study materials, and interactive quizzes.'
+            ],
+            y
+        );
+
+        y = drawProjectItem(
+            5, 'Voice Assistant for Android', 'Hybrid On-Device Architecture',
+            [{ label: 'GitHub Repo', url: 'https://github.com/himanshusingh3107/Voice-assistant-for-android' }],
+            'Android, Kotlin, Jetpack Compose, Python, Voice AI (Hybrid Router)',
+            [
+                'Architected a native Android and Kotlin voice assistant utilizing signal-driven hybrid routing for on-device and cloud queries.',
+                'Integrated on-device ML Kit tools for private queries and voice automation with campus assistance workflows.'
+            ],
+            y
+        );
+
+        y = drawProjectItem(
+            6, 'Witness Voice Assistant', 'Audio Backend Server',
+            [{ label: 'GitHub Repo', url: 'https://github.com/himanshusingh3107/Witness-voice-assistant' }],
+            'Python, Flask, Speech Synthesis, Audio Backend Server',
+            [
+                'Designed a client-server voice assistant architecture processing microphone commands via a dedicated Flask backend.',
+                'Enabled automated script execution, speech synthesis audio feedback, and modular query handlers.'
+            ],
+            y
+        );
+
+        y = drawProjectItem(
+            7, 'Interactive 3D Portfolio & Resume', 'WebGL & Real-Time Physics',
+            [{ label: 'GitHub Repo', url: 'https://github.com/himanshusingh3107' }],
+            'Three.js, WebGL, JavaScript (ES6+), HTML5, CSS3',
+            [
+                'Constructed an interactive portfolio featuring a real-time 3D open book background synchronized with vertical page scroll.',
+                'Integrated offscreen canvas projection textures, organic paper curl physics, and instant vector PDF resume generation.'
+            ],
+            y
+        );
+
+        // Hackathons & Achievements
+        y = drawSectionTitle('HACKATHONS & COMPETITIVE ACHIEVEMENTS', y);
+        y = drawBullet('Built Alexa Plus, an intelligent voice AI assistant focused on conversational speech interactions.', y, 'Amazon Developer Hackathon:');
+        y = drawBullet('Created Skill Swap, a collaborative peer-to-peer gig marketplace for digital creators and students.', y, 'Code2Career AI Hackathon:');
+        y = drawBullet('Developed Rent Ledger, an automated rental tracking and lease management web application.', y, 'DevStorm Hackathon (Lovely Professional University):');
+        y += 6;
+
+        // Leadership & Open Source
+        y = drawSectionTitle('LEADERSHIP & OPEN SOURCE CONTRIBUTIONS', y);
+        y = drawBullet('Active maintainer of 6+ public repositories on GitHub across Web, Python, and Voice AI domains.', y, 'Open Source Contributor:');
+        y = drawBullet('Actively practicing Data Structures & Algorithms in C++ and Python on competitive programming platforms.', y, 'Algorithmic Problem Solving:');
+        y = drawBullet('Collaborative coding workshops, peer mentoring, and hackathon project coordination at LPU.', y, 'Developer Community Engagement:');
+
+        // Page 2 Footer
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(...cMuted);
+        doc.text('Himanshu Singh  ·  Curriculum Vitae  |  Page 2 of 2', pageWidth / 2, pageHeight - 18, { align: 'center' });
+
+        // Save PDF file to user device
+        doc.save('Himanshu_Singh_Resume.pdf');
+
+        if (btn) {
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> CV Downloaded!';
+            setTimeout(() => {
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+            }, 3000);
+        }
+
+    } catch (err) {
+        console.error('Vector PDF generation error:', err);
+        fallbackPrintPDF(btn, originalHtml);
+    }
+}
+
+// Fallback to Native Vector Print Engine
+function fallbackPrintPDF(btn, originalHtml) {
+    if (btn) {
+        btn.innerHTML = '<i class="fas fa-print"></i> Opening Print...';
+    }
+    
+    setTimeout(() => {
+        window.print();
+        if (btn) {
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }
+    }, 350);
+}
+
+// Open Professional CV Preview Modal
+function openCVPreviewModal() {
+    const backdrop = document.getElementById('cvModalBackdrop');
+    if (backdrop) {
+        backdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// Close Professional CV Preview Modal
+function closeCVPreviewModal() {
+    const backdrop = document.getElementById('cvModalBackdrop');
+    if (backdrop) {
+        backdrop.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+// Handle Backdrop click (close if clicking outside the modal card)
+function handleModalBackdropClick(e) {
+    if (e && e.target && e.target.id === 'cvModalBackdrop') {
+        closeCVPreviewModal();
+    }
+}
+
+// Native Print trigger
+function printCVNative() {
+    window.print();
+}
+
+// Listen for Escape key to close modal
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeCVPreviewModal();
+    }
+});
 
 // Global 1-Click CV Download as Word (.doc) Handler
 function downloadCVAsDoc(e) {
@@ -1225,8 +1827,6 @@ function downloadCVAsDoc(e) {
     if (btn) {
         originalHtml = btn.innerHTML;
         btn.innerHTML = '<i class="fas fa-check-circle"></i> CV Downloaded!';
-        btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-        btn.style.borderColor = '#10b981';
     }
 
     const docContent = `
@@ -1472,7 +2072,7 @@ function downloadCVAsDoc(e) {
     </table>
     <ul>
       <li>Constructed an interactive portfolio featuring a real-time 3D open book background synchronized with vertical page scroll.</li>
-      <li>Integrated offscreen canvas projection textures, organic paper curl physics, and 1-click DOC resume generation.</li>
+      <li>Integrated offscreen canvas projection textures, organic paper curl physics, and 1-click high-resolution PDF resume generation.</li>
     </ul>
 
     <h2>Hackathons & Extracurricular Highlights</h2>
@@ -1506,8 +2106,6 @@ function downloadCVAsDoc(e) {
     if (btn) {
         setTimeout(() => {
             btn.innerHTML = originalHtml;
-            btn.style.background = '';
-            btn.style.borderColor = '';
             btn.disabled = false;
         }, 3000);
     }
@@ -1521,11 +2119,9 @@ function handleSubmit(e) {
 
     const originalText = btn.innerHTML;
     btn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent Successfully!';
-    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
 
     setTimeout(() => {
         btn.innerHTML = originalText;
-        btn.style.background = '';
         e.target.reset();
     }, 3500);
 }
@@ -1560,10 +2156,10 @@ class LightingParticleManager {
     initParticles() {
         this.particles = [];
         const colors = [
-            'rgba(168, 85, 247, ', // purple
-            'rgba(56, 189, 248, ',  // cyan
-            'rgba(129, 140, 248, ', // indigo
-            'rgba(244, 114, 182, '  // pink/magenta
+            'rgba(255, 255, 255, ', // crisp white
+            'rgba(244, 244, 245, ', // soft off-white
+            'rgba(161, 161, 170, ', // neutral grey
+            'rgba(212, 212, 216, '  // silver grey
         ];
 
         for (let i = 0; i < this.numParticles; i++) {

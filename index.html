@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Himanshu Singh | Full Stack Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -40,8 +41,8 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div class="nav-actions">
-                    <button onclick="downloadCVAsDoc(event)" class="btn-doc-nav" title="Download CV as Word Document (.doc)">
-                        <i class="fas fa-file-word"></i> <span>Download CV (.doc)</span>
+                    <button onclick="downloadCVAsPDF(event)" class="btn-pdf-nav" id="btn-pdf-nav" title="Download Professional CV (PDF)">
+                        <i class="fas fa-file-pdf"></i> <span>Download CV (PDF)</span>
                     </button>
                     <div class="hamburger" onclick="toggleMenu()">
                         <span></span><span></span><span></span>
@@ -61,7 +62,8 @@
                         <p class="hero-desc">Passionate about building scalable web applications and creating seamless user experiences. Currently pursuing B.Tech at Lovely Professional University.</p>
                         <div class="hero-buttons">
                             <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View Projects</a>
-                            <button onclick="downloadCVAsDoc(event)" class="btn btn-doc"><i class="fas fa-file-word"></i> Download CV (.doc)</button>
+                            <button onclick="downloadCVAsPDF(event)" class="btn btn-pdf" id="btn-pdf-hero" title="Download Professional CV (PDF)"><i class="fas fa-file-pdf"></i> Download CV (PDF)</button>
+                            <button onclick="openCVPreviewModal()" class="btn btn-outline" id="btn-preview-hero" title="Preview Professional CV"><i class="fas fa-eye"></i> Preview CV</button>
                             <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
                             <a href="https://www.linkedin.com/in/himanshusingh3107" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
                         </div>
@@ -286,8 +288,274 @@
         </footer>
     </div>
 
+    <!-- CV Preview Modal & High-Quality Printable Template -->
+    <div id="cvModalBackdrop" class="cv-modal-backdrop" onclick="handleModalBackdropClick(event)">
+        <div class="cv-modal-container">
+            <div class="cv-modal-header">
+                <div class="cv-modal-title">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>
+                        <h3>Curriculum Vitae Preview</h3>
+                        <small>Himanshu Singh &middot; Full Stack Developer</small>
+                    </div>
+                </div>
+                <div class="cv-modal-actions">
+                    <button onclick="downloadCVAsPDF(event)" class="cv-modal-btn cv-modal-btn-primary" id="btn-modal-pdf">
+                        <i class="fas fa-download"></i> <span>Download PDF</span>
+                    </button>
+                    <button onclick="printCVNative()" class="cv-modal-btn cv-modal-btn-outline" title="Print or Save as High-Res Vector PDF">
+                        <i class="fas fa-print"></i> <span>Print / Vector PDF</span>
+                    </button>
+                    <button onclick="downloadCVAsDoc(event)" class="cv-modal-btn cv-modal-btn-outline" title="Download as editable Word document">
+                        <i class="fas fa-file-word"></i> <span>Word (.doc)</span>
+                    </button>
+                    <button onclick="closeCVPreviewModal()" class="cv-modal-btn-close" aria-label="Close modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="cv-modal-body">
+                <!-- Printable & Exportable 2-Page A4 CV Template -->
+                <div id="cv-pdf-template" class="cv-document-wrapper">
+                    <!-- Page 1 -->
+                    <div class="cv-page cv-page-1">
+                        <!-- Header -->
+                        <div class="cv-header">
+                            <h1 class="cv-name">HIMANSHU SINGH</h1>
+                            <div class="cv-role">Full Stack Developer &middot; Python & Voice AI Specialist</div>
+                            <div class="cv-contact-bar">
+                                <span class="cv-contact-item"><i class="fas fa-map-marker-alt"></i> Phagwara, Punjab, India</span>
+                                <span class="cv-contact-divider">&bull;</span>
+                                <span class="cv-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:vs6231588@gmail.com">vs6231588@gmail.com</a></span>
+                                <span class="cv-contact-divider">&bull;</span>
+                                <span class="cv-contact-item"><i class="fas fa-phone"></i> +91 9161180547</span>
+                                <span class="cv-contact-divider">&bull;</span>
+                                <span class="cv-contact-item"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/himanshusingh3107" target="_blank">linkedin.com/in/himanshusingh3107</a></span>
+                                <span class="cv-contact-divider">&bull;</span>
+                                <span class="cv-contact-item"><i class="fab fa-github"></i> <a href="https://github.com/himanshusingh3107" target="_blank">github.com/himanshusingh3107</a></span>
+                            </div>
+                        </div>
+
+                        <!-- Professional Summary -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-user-tie"></i> PROFESSIONAL SUMMARY</span>
+                            </div>
+                            <p class="cv-summary">
+                                Dynamic and detail-oriented Full Stack Developer and Computer Science undergraduate at Lovely Professional University (Class of 2030). Demonstrated track record in building full-stack web platforms, voice-first AI assistants, and robust backend services using Python (Flask), JavaScript, C++, and SQL. Experienced in hackathon-driven rapid innovation, peer-to-peer marketplaces, and modern responsive user interfaces.
+                            </p>
+                        </div>
+
+                        <!-- Technical Skills -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-cogs"></i> TECHNICAL SKILLS</span>
+                            </div>
+                            <div class="cv-skills-table">
+                                <div class="cv-skills-row">
+                                    <span class="cv-skill-label">Programming Languages:</span>
+                                    <span class="cv-skill-values">Python (Advanced), C++, JavaScript (ES6+), SQL, HTML5, CSS3</span>
+                                </div>
+                                <div class="cv-skills-row">
+                                    <span class="cv-skill-label">Frameworks & Web:</span>
+                                    <span class="cv-skill-values">Flask, RESTful APIs, Node.js (Basics), Jinja2, Three.js (WebGL)</span>
+                                </div>
+                                <div class="cv-skills-row">
+                                    <span class="cv-skill-label">Databases & Cloud:</span>
+                                    <span class="cv-skill-values">SQLite, Turso DB, Relational DB Modeling, Vercel</span>
+                                </div>
+                                <div class="cv-skills-row">
+                                    <span class="cv-skill-label">Developer Tools:</span>
+                                    <span class="cv-skill-values">Git, GitHub, VS Code, Linux/Bash, Postman, npm</span>
+                                </div>
+                                <div class="cv-skills-row">
+                                    <span class="cv-skill-label">Core Competencies:</span>
+                                    <span class="cv-skill-values">Full-Stack Web Architecture, Voice AI & NLP Systems, Data Structures & Algorithms, Agile Problem Solving</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-graduation-cap"></i> EDUCATION</span>
+                            </div>
+                            <div class="cv-edu-header">
+                                <span class="cv-edu-inst">Lovely Professional University (LPU) &mdash; Phagwara, Punjab</span>
+                                <span class="cv-edu-date">Expected Graduation: 2030</span>
+                            </div>
+                            <div class="cv-edu-degree">Bachelor of Technology (B.Tech) in Computer Science & Engineering</div>
+                            <div class="cv-edu-courses">
+                                <strong>Relevant Coursework:</strong> Data Structures & Algorithms, Object-Oriented Programming (C++), Relational Database Management Systems (SQL), Web Technologies, Python Systems Programming.
+                            </div>
+                        </div>
+
+                        <!-- Featured Projects (Part 1) -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-project-diagram"></i> FEATURED PROJECTS & INNOVATIONS</span>
+                            </div>
+
+                            <!-- Project 1 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">1. Alexa Plus (Amazon Developer Hackathon)</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://alexa-plus-one.vercel.app" target="_blank">[Live Demo]</a>
+                                        <a href="https://github.com/himanshusingh3107/Alexa-plus" target="_blank">[GitHub]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Python, Voice AI, Speech Recognition, Audio Synthesis, Vercel</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Engineered an AI-powered conversational voice assistant for the Amazon Developer Hackathon with low-latency audio processing.</li>
+                                    <li>Implemented natural language intent parsing, modular skill triggers, and responsive client playback.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 2 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">2. Skill Swap (Code2Career AI Hackathon)</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://skill-swap-xyz-group.vercel.app" target="_blank">[Live Demo]</a>
+                                        <a href="https://github.com/himanshusingh3107/Skill-Swap" target="_blank">[GitHub]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Python, Flask, SQLite, HTML5, CSS3, Relational Schema Design</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Built a full-stack peer-to-peer gig marketplace connecting young creators with clients for skill bartering and freelance work.</li>
+                                    <li>Engineered service listings, user profiles, request workflows, database transactional integrity, and responsive UI.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 3 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">3. Kisan Vaani (Amritsar Agricultural AI Assistant)</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://kisan-vaani-nine.vercel.app" target="_blank">[Live Demo]</a>
+                                        <a href="https://github.com/himanshusingh3107/Kisan-Vaani" target="_blank">[GitHub]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Python, Voice AI, Multilingual Speech (Punjabi & Hindi), Vercel</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Developed a voice-first advisory assistant delivering verified agricultural guidance for small farmers in Punjab.</li>
+                                    <li>Integrated bilingual speech recognition and grounded farming advisories for accessible rural assistance.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Page Break for Clean 2-Page A4 Export -->
+                    <div class="html2pdf__page-break"></div>
+
+                    <!-- Page 2 -->
+                    <div class="cv-page cv-page-2">
+                        <!-- Running Page 2 Header -->
+                        <div class="cv-page2-header">
+                            <span><strong>HIMANSHU SINGH</strong> &mdash; Curriculum Vitae (Page 2)</span>
+                            <span>vs6231588@gmail.com &bull; +91 9161180547</span>
+                        </div>
+
+                        <!-- Featured Projects (Part 2) -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-layer-group"></i> FEATURED PROJECTS (CONTINUED)</span>
+                            </div>
+
+                            <!-- Project 4 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">4. Learning Platform (Full-Stack Courseware Portal)</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://github.com/himanshusingh3107/learning-platfrom" target="_blank">[GitHub Repo]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Python, Flask, Turso DB, HTML5, CSS3, JavaScript</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Architected a scalable educational platform featuring role-based dashboards for students and course instructors.</li>
+                                    <li>Integrated cloud-native Turso database for secure course data management, study materials, and interactive quizzes.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 5 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">5. Voice Assistant for Android</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://github.com/himanshusingh3107/Voice-assistant-for-android" target="_blank">[GitHub Repo]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Android, Kotlin, Jetpack Compose, Python, Voice AI (Hybrid Router)</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Architected a native Android and Kotlin voice assistant utilizing signal-driven hybrid routing for on-device and cloud queries.</li>
+                                    <li>Integrated on-device ML Kit tools for private queries and voice automation with campus assistance workflows.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 6 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">6. Witness Voice Assistant</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://github.com/himanshusingh3107/Witness-voice-assistant" target="_blank">[GitHub Repo]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Python, Flask, Speech Synthesis, Audio Backend Server</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Designed a client-server voice assistant architecture processing microphone commands via a dedicated Flask backend.</li>
+                                    <li>Enabled automated script execution, speech synthesis audio feedback, and modular query handlers.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Project 7 -->
+                            <div class="cv-project-item">
+                                <div class="cv-project-head">
+                                    <span class="cv-project-title">7. Interactive 3D Portfolio & Resume</span>
+                                    <span class="cv-project-links">
+                                        <a href="https://github.com/himanshusingh3107" target="_blank">[GitHub Repo]</a>
+                                    </span>
+                                </div>
+                                <div class="cv-project-tech">Tech Stack: Three.js, WebGL, JavaScript (ES6+), HTML5, CSS3</div>
+                                <ul class="cv-project-bullets">
+                                    <li>Constructed an interactive portfolio featuring a real-time 3D open book background synchronized with vertical page scroll.</li>
+                                    <li>Integrated offscreen canvas projection textures, organic paper curl physics, and instant PDF CV generation.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Hackathons & Achievements -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-trophy"></i> HACKATHONS & COMPETITIVE ACHIEVEMENTS</span>
+                            </div>
+                            <ul class="cv-bullet-list">
+                                <li><strong>Amazon Developer Hackathon:</strong> Built Alexa Plus, an intelligent voice AI assistant focused on conversational speech interactions.</li>
+                                <li><strong>Code2Career AI Hackathon:</strong> Created Skill Swap, a collaborative peer-to-peer gig marketplace for digital creators and students.</li>
+                                <li><strong>DevStorm Hackathon (Lovely Professional University):</strong> Developed Rent Ledger, an automated rental tracking and lease management web application.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Leadership & Open Source -->
+                        <div class="cv-section">
+                            <div class="cv-section-title">
+                                <span><i class="fas fa-award"></i> LEADERSHIP & OPEN SOURCE CONTRIBUTIONS</span>
+                            </div>
+                            <ul class="cv-bullet-list">
+                                <li><strong>Open Source Contributor:</strong> Active maintainer of 6+ public repositories on GitHub across Web, Python, and Voice AI domains.</li>
+                                <li><strong>Algorithmic Problem Solving:</strong> Actively practicing Data Structures & Algorithms in C++ and Python on competitive programming platforms.</li>
+                                <li><strong>Developer Community Engagement:</strong> Collaborative coding workshops, peer mentoring, and hackathon project coordination at LPU.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
